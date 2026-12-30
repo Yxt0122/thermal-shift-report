@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>温差 · 2026–2027 计算机类学生就业前景可视化大屏</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="bigscreen.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow glow-a" aria-hidden="true"></div>
+    <div class="bg-glow glow-b" aria-hidden="true"></div>
+
+    <header class="bs-head">
+      <div class="head-side head-left">
+        <span class="head-mark">温</span>
+        <div class="head-titles">
+          <strong>温差 · THERMAL SHIFT</strong>
+          <small>就业前景数据可视化大屏</small>
+        </div>
+      </div>
+      <h1 class="head-title">
+        <span class="t-main">2026–2027 计算机类学生就业前景</span>
+        <span class="t-sub">DATA VISUALIZATION BIG SCREEN</span>
+      </h1>
+      <div class="head-side head-right">
+        <div class="clock">
+          <span id="clockTime">--:--:--</span>
+          <small id="clockDate">----</small>
+        </div>
+        <a class="head-btn" href="index.html" title="返回完整报告">完整报告</a>
+        <button class="head-btn" id="fsBtn" type="button" title="全屏展示">全屏</button>
+      </div>
+    </header>
+
+    <section class="kpi-row" aria-label="核心指标">
+      <div class="kpi kpi-hot">
+        <span class="kpi-label">2027 届毕业生规模（预计）</span>
+        <span class="kpi-value">1299<span class="kpi-unit">万人</span></span>
+        <span class="kpi-meta">同比 <b>+29 万</b> · 连续多年千万级</span>
+      </div>
+      <div class="kpi kpi-teal">
+        <span class="kpi-label">2025 届计算机类本科月收入</span>
+        <span class="kpi-value">¥6,897</span>
+        <span class="kpi-meta">五年仅增 11 元 · 低于工学门类 <b>¥136</b></span>
+      </div>
+      <div class="kpi kpi-hot">
+        <span class="kpi-label">AI 校招岗位同比增速</span>
+        <span class="kpi-value">+47.3<span class="kpi-unit">%</span></span>
+        <span class="kpi-meta">2026 年 1–5 月 · 整体校招 <b>+3.56%</b></span>
+      </div>
+      <div class="kpi kpi-teal">
+        <span class="kpi-label">新发校招岗位 AI 渗透率</span>
+        <span class="kpi-value">37.56<span class="kpi-unit">%</span></span>
+        <span class="kpi-meta">较 2025 年 <b>+11.15</b> 个百分点</span>
+      </div>
+      <div class="kpi kpi-gold">
+        <span class="kpi-label">2025 年软件业务收入</span>
+        <span class="kpi-value">15.48<span class="kpi-unit">万亿元</span></span>
+        <span class="kpi-meta">同比 <b>+13.2%</b> · 产业底盘稳固</span>
+      </div>
+      <div class="kpi kpi-teal">
+        <span class="kpi-label">IT 行业年平均工资（非私营）</span>
+        <span class="kpi-value">¥24.88<span class="kpi-unit">万</span></span>
+        <span class="kpi-meta">居 19 个行业门类 <b>首位</b></span>
+      </div>
+    </section>
+
+    <section class="bs-grid">
+      <div class="col col-left">
+        <article class="panel">
+          <header class="panel-head">
+            <h2><i></i>毕业生规模持续高位</h2>
+            <span class="panel-sub">全国高校毕业生 · 万人</span>
+            <em class="panel-badge hot">2022→2027E +20.7%</em>
+          </header>
+          <div class="panel-chart" id="bsGraduates"></div>
+        </article>
+        <article class="panel">
+          <header class="panel-head">
+            <h2><i></i>专业对口度下滑</h2>
+            <span class="panel-sub">工作与专业相关度 · %</span>
+            <em class="panel-badge hot">−16pct</em>
+          </header>
+          <div class="panel-chart" id="bsGauge"></div>
+        </article>
+      </div>
+
+      <div class="col col-center">
+        <article class="panel">
+          <header class="panel-head">
+            <h2><i></i>“整体高薪”退潮：计算机类月收入被工学反超</h2>
+            <span class="panel-sub">2021–2025 届本科毕业半年后平均月收入 · 元</span>
+            <em class="panel-badge hot">2025 届差 −136 元</em>
+          </header>
+          <div class="panel-chart" id="bsSalary"></div>
+        </article>
+        <div class="center-row">
+          <article class="panel">
+            <header class="panel-head">
+              <h2><i></i>AI 校招岗位增速是整体的 13 倍</h2>
+              <span class="panel-sub">2026 年 1–5 月新发校招岗位同比 · %</span>
+            </header>
+            <div class="panel-chart" id="bsAiGrowth"></div>
+          </article>
+          <article class="panel">
+            <header class="panel-head">
+              <h2><i></i>软件业务收入结构：信息技术服务近七成</h2>
+              <span class="panel-sub">2025 年 · 亿元</span>
+            </header>
+            <div class="panel-chart" id="bsDonut"></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="col col-right">
+        <article class="panel">
+          <header class="panel-head">
+            <h2><i></i>2025 届本科高薪专业 TOP10</h2>
+            <span class="panel-sub">月收入 · 元</span>
+            <em class="panel-badge">信息安全第 4</em>
+          </header>
+          <div class="panel-chart" id="bsTop"></div>
+        </article>
+        <article class="panel">
+          <header class="panel-head">
+            <h2><i></i>AI 三大核心岗位：薪酬与需求分化</h2>
+            <span class="panel-sub">面积=平均月薪 · 标签=需求增速</span>
+          </header>
+          <div class="panel-chart" id="bsTreemap"></div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="bs-foot">
+      <div class="ticker-wrap">
+        <span class="ticker-tag">关键发现</span>
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <span>2026 年 1–5 月 AI 校招岗位同比 +47.3%，每 10 个新发校招岗位约 4 个与 AI 相关</span><i>◆</i>
+            <span>2027 届秋招：数据工程师 +57.4%、芯片工程师 +43.6%、人工智能工程师 +36.9%</span><i>◆</i>
+            <span>2025 年四季度算法工程师需求 +110.1%，平均招聘月薪 25,236 元</span><i>◆</i>
+            <span>2025 届本科毕业生 59% 在二三线及以下城市就业，一线占比降至 15%</span><i>◆</i>
+            <span>信息安全以 7,548 元列高薪专业第 4，是前十中唯一的计算机类专业</span><i>◆</i>
+          </div>
+          <div class="ticker-group" aria-hidden="true">
+            <span>2026 年 1–5 月 AI 校招岗位同比 +47.3%，每 10 个新发校招岗位约 4 个与 AI 相关</span><i>◆</i>
+            <span>2027 届秋招：数据工程师 +57.4%、芯片工程师 +43.6%、人工智能工程师 +36.9%</span><i>◆</i>
+            <span>2025 年四季度算法工程师需求 +110.1%，平均招聘月薪 25,236 元</span><i>◆</i>
+            <span>2025 届本科毕业生 59% 在二三线及以下城市就业，一线占比降至 15%</span><i>◆</i>
+            <span>信息安全以 7,548 元列高薪专业第 4，是前十中唯一的计算机类专业</span><i>◆</i>
+          </div>
+        </div>
+      </div>
+      <span class="bs-source">数据：教育部 · 国家统计局 · 工业和信息化部 · 麦可思研究院 · 智联招聘 · 脉脉高聘 ｜ 截至 2026-12-30</span>
+    </footer>
+  </div>
+</div>
+<script src="assets/echarts.min.js"></script>
+<script src="data/data.js"></script>
+<script src="bigscreen.js"></script>
+</body>
+</html>

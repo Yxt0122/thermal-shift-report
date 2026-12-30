@@ -1,0 +1,40 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>chart export</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #ffffff; }
+  #chart { width: 1200px; height: 720px; background: #ffffff; }
+</style>
+</head>
+<body>
+<div id="chart"></div>
+<script src="assets/echarts.min.js"></script>
+<script src="data/data.js"></script>
+<script src="charts.js"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var fig = params.get("fig") || "fig01";
+  var w = parseInt(params.get("w") || "1200", 10);
+  var h = parseInt(params.get("h") || "720", 10);
+  var chartEl = document.getElementById("chart");
+  chartEl.style.width = w + "px";
+  chartEl.style.height = h + "px";
+  var item = REPORT_DATA.charts.find(function (c) { return c.id === fig; });
+  if (!item || !CHART_BUILDERS[fig]) { document.body.innerHTML = "chart not found: " + fig; return; }
+  var chart = echarts.init(chartEl, null, { renderer: "canvas", devicePixelRatio: window.devicePixelRatio || 1 });
+  var option = CHART_BUILDERS[fig](item.data, true);
+  option.animation = false;
+  option.backgroundColor = "#ffffff";
+  option.textStyle = Object.assign({ fontFamily: "'Noto Sans SC','Microsoft YaHei',sans-serif" }, option.textStyle || {});
+  chart.setOption(option);
+  document.title = "READY-" + fig;
+  window.__CHART_READY__ = true;
+  window.addEventListener("resize", function () { chart.resize(); });
+})();
+</script>
+</body>
+</html>
